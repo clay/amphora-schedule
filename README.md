@@ -76,7 +76,7 @@ While `CLAY_SCHEDULING_ENABLED` is `true` the process looks, every 50 to 60 seco
 | A status of 2xx with a body that is not JSON (empty, cut off) | kept, so the next interval tries again | not scheduled | the error |
 | Nothing: connection refused or reset, a DNS failure, a host that does not exist | kept, so the next interval tries again | scheduled again | the error |
 
-A page whose publish keeps failing is tried at every interval until it publishes or someone unschedules it.
+A page whose publish keeps failing is tried at every interval until it publishes or someone unschedules it. "Scheduled again" means its flags are put back, unless an editor unscheduled or rescheduled the page while the publish ran: then what the editor set is kept.
 
 Every failure is logged through [clay-log](https://github.com/clay/clay-log) at the `error` level, with the Error as `error` (its kind, message, stack and causes), the `id` of the row and the `publish` url. A row that is still being published when the next interval starts is left to the first one.
 
