@@ -4,7 +4,7 @@
 
 ## Requirements
 
-Node 26.12.1 or later (publishing uses the built-in `fetch`).
+Node 26.15.1 or later (publishing uses the built-in `fetch`).
 
 ## Installation & Usage
 
